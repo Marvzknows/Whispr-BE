@@ -2,12 +2,15 @@ import { prisma } from "../lib/prisma.js";
 import { publicUserSelect } from "../lib/select.js";
 
 export class UserRepository {
-
-    findByEmail(email: string) {
-        return prisma.user.findFirst({
-            where: { email: { equals: email, mode: "insensitive" } },
-            select: publicUserSelect,
-        })
-    }
-
+  searchByEmail(query: string, excludeId: string, limit: number) {
+    return prisma.user.findMany({
+      where: {
+        id: { not: excludeId },
+        email: { contains: query, mode: "insensitive" },
+      },
+      select: publicUserSelect,
+      orderBy: { email: "asc" },
+      take: limit,
+    });
+  }
 }

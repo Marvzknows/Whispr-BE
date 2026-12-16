@@ -1,19 +1,20 @@
 import type { UserRepository } from "../repositories/user.repository.js";
-import { AppError } from "../utils/errors.js";
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const MIN_QUERY_LENGTH = 3;
+const MAX_QUERY_LENGTH = 254;
+const MAX_RESULTS = 10;
+
+// Escape LIKE wildcards so "%" and "_" are treated as plain characters
+const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
 
 export class UserService {
-    constructor(private readonly users: UserRepository) { }
+  constructor(private readonly users: UserRepository) {}
 
-    async findByEmail(rawEmail: string, me: string) {
-        const email = rawEmail.trim().toLowerCase();
-        if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
-            throw new AppError(400, "Please enter a valid email address");
-        }
+  async searchByEmail(rawQuery: string, me: string) {
+    const q = rawQuery.trim().toLowerCase();
 
-        const user = await this.users.findByEmail(email)
-        if (!user || user.id === me) return null;
+    if (q.length < MIN_QUERY_LENGTH || q.length > MAX_QUERY_LENGTH) return [];
 
-        return user;
-    }
+    return this.users.searchByEmail(escapeLike(q), me, MAX_RESULTS);
+  }
 }

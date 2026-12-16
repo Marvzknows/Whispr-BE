@@ -3,20 +3,25 @@ import type { UserService } from "../services/user.service.js";
 import { AppError } from "../utils/errors.js";
 
 export class UserController {
-    private readonly userService: UserService;
+  private readonly userService: UserService;
 
-    constructor(userService: UserService) {
-        this.userService = userService;
+  constructor(userService: UserService) {
+    this.userService = userService;
+  }
+
+  searchUsers = async (req: Request, res: Response) => {
+    const { email } = req.query;
+
+    if (typeof email !== "string") {
+      throw new AppError(400, "email query parameter is required");
     }
 
-    searchByEmail = async (req: Request, res: Response) => {
-        const { email } = req.query;
+    const users = await this.userService.searchByEmail(
+      email,
+      res.locals.userId,
+    );
 
-        if (typeof email !== "string") {
-            throw new AppError(400, "email query parameter is required");
-        }
-
-        const user = await this.userService.findByEmail(email, res.locals.userId);
-        res.json({ user });
-    };
+    res.set("Cache-Control", "no-store"); // no stale results while typing
+    res.json({ users });
+  };
 }
