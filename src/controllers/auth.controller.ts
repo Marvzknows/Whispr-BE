@@ -9,12 +9,12 @@ const REFRESH_COOKIE = "refreshToken";
 // httpOnly: JavaScript in the browser can't read it (blocks theft via XSS)
 // secure:   only sent over HTTPS in production
 // sameSite: "lax" blocks the cookie on cross-site POSTs (basic CSRF protection)
-// path:     the browser only sends it to /auth/* routes
+// path:     the browser only sends it to /api/auth/* routes
 const cookieOptions = {
   httpOnly: true,
   secure: config.nodeEnv === "production",
   sameSite: "lax" as const,
-  path: "/auth",
+  path: "/api/auth",
 };
 
 function setRefreshCookie(res: Response, token: string) {

@@ -17,11 +17,13 @@ and rotating refresh tokens in httpOnly cookies.
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | /auth/register | { email, password } |
-| POST | /auth/login | returns accessToken, sets refresh cookie |
-| POST | /auth/refresh | rotates refresh cookie, returns new accessToken |
-| POST | /auth/logout | deletes refresh token, clears cookie |
-| GET | /auth/me | protected (Bearer token) |
+| GET | /api/health | health check |
+| POST | /api/auth/register | { email, password } |
+| POST | /api/auth/login | returns accessToken, sets refresh cookie |
+| POST | /api/auth/refresh | rotates refresh cookie, returns new accessToken |
+| POST | /api/auth/logout | deletes refresh token, clears cookie |
+| GET | /api/auth/me | protected (Bearer token) |
+| GET | /api/users/search | protected (email query) |
 
 ## Reusing this template
 

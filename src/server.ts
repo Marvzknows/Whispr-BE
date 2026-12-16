@@ -20,12 +20,12 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/health", (_req, res) => {
+app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });
 });
 
-app.use("/auth", authRoutes);
-app.use("/api/users", userRoutes)
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 // Catches errors thrown in any (async) handler
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
