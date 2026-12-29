@@ -1,6 +1,6 @@
 import type { UserRepository } from "../repositories/user.repository.js";
 
-const MIN_QUERY_LENGTH = 3;
+const MIN_QUERY_LENGTH = 2;
 const MAX_QUERY_LENGTH = 254;
 const MAX_RESULTS = 10;
 
